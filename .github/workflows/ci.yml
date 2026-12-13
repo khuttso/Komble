@@ -28,7 +28,7 @@ jobs:
         run: python -m evals.audit_gate
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          OPENROUTER_TEXT_MODEL: ${{ vars.OPENROUTER_TEXT_MODEL }}
+          OPENROUTER_TEXT_MODEL: liquid/lfm-3-1.7b:free
           JUDGE_MODEL: ${{ vars.JUDGE_MODEL }}
       - uses: actions/upload-artifact@v4
         if: always()

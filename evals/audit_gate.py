@@ -35,24 +35,41 @@ def main():
     rows = []
     for case in cases:
         row = {"id": case["id"], "passed": False}
+        stage = "answer"
         try:
             result = grounding.answer(case["question"])
             row["result"] = result
             if valid(case, result):
                 sources = [c["excerpt"] for c in result["citations"]] or list(dict(index.documents()).values())
+                stage = "judge"
                 grade = judge(client, case["question"], result["answer"], sources)
                 row["judge"] = grade.model_dump()
                 row["passed"] = grade.score >= 0.7
             else:
                 row["failure"] = "route, citation, term or format"
         except Exception as exc:
-            row["failure"] = type(exc).__name__
+            row["failure"] = stage + " " + type(exc).__name__
+            from project.backend.app.llm import ModelError
+            if isinstance(exc, ModelError):
+                row["failure"] += f" HTTP {exc.status}"
+                match = re.search(r"HTTP (\d{3})", str(exc))
+                if match:
+                    row["failure"] += " upstream " + match.group(1)
+                elif "did not finish" in str(exc):
+                    row["failure"] += " incomplete output"
+                elif "zero-price" in str(exc):
+                    row["failure"] += " model unavailable"
+
         rows.append(row)
         print("PASS" if row["passed"] else "FAIL", row["id"], row.get("failure", "judge"))
     directory = Path("project/runtime/audit")
     directory.mkdir(parents=True, exist_ok=True)
     name = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ.json")
     (directory / name).write_text(json.dumps(dict(writer=writer, judge=reviewer, cases=rows), indent=2))
+    blind = [{"id": c["id"], "question": c["question"], "response": r["result"],
+              "manual_verdict": "", "manual_reason": ""}
+             for c, r in zip(cases, rows) if "judge" in r]
+    (directory / "score-first.json").write_text(json.dumps(blind, indent=2))
     count = sum(r["passed"] for r in rows)
     print(f"{count}/10 passed | pass rate {count/10:.2f} | threshold 0.7")
     return int(count < 7)

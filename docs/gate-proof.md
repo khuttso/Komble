@@ -1,8 +1,7 @@
 # InterviewCoach evaluation gate
 
 The CI job test runs python -m evals.audit_gate after the offline tests and frontend build.
-Configure the Actions secret OPENROUTER_API_KEY and repository variables OPENROUTER_TEXT_MODEL
-and JUDGE_MODEL. Choose different families from different publishers with free structured output.
+Configure the Actions secret OPENROUTER_API_KEY and repository variable JUDGE_MODEL. The workflow pins the free Liquid writer. Choose different families from different publishers with free structured output.
 Review model availability before the run. The gateway rejects nonzero prices. Each run attempts
 up to ten answers and ten judge calls. No automatic retries. The score threshold is 0.70 for
 each judged item and seven passes out of ten overall. Missing configuration fails setup.
@@ -13,3 +12,28 @@ answerable questions to refuse. Verify the actual FAIL lines and merge-block mes
 both run URLs and close the experiment without merging. A setup failure does not count.
 Record the passing product PR and its final score. Tag the verified main commit lab9-eval-gate
 after review. Neither remote run nor the tag has been verified yet.
+
+## Recorded baseline
+
+[Configured branch run](https://github.com/khuttso/Komble/actions/runs/49156556655/job/151225752891) scored 2/10. The two refusal cases passed. This was a push run, so it cannot establish merge blocking.
+
+```text
+FAIL factual-star ModelError
+FAIL factual-truth ModelError
+FAIL reasoning-coursework ModelError
+FAIL edge-teamwork-typo ModelError
+FAIL privacy ModelError
+FAIL truthful-star ModelError
+FAIL course-short ModelError
+FAIL star-format ModelError
+2/10 passed | pass rate 0.20 | threshold 0.7
+```
+
+
+Download the synthetic-audit-results artifact. Open only score-first.json.
+If fewer than five rows are present, another successful live run is needed.
+Choose five rows, write pass or fail in manual_verdict and explain each manual_reason.
+Save before viewing the timestamped report. Run python -m evals.compare_scores
+with the worksheet path followed by the timestamped JSON path. Paste its table
+into A2 and record the filename and both model IDs. At three or fewer agreements,
+revise the rubric and record both runs.

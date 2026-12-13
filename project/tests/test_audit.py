@@ -58,3 +58,15 @@ def test_gate_exit_status(monkeypatch, tmp_path, broken, expected):
                     for s in case["must_cite"]])
     monkeypatch.setattr(gate.grounding, "answer", answer)
     assert gate.main() == expected
+
+
+def test_blind_comparison_checks_answers_and_threshold():
+    from evals.compare_scores import compare
+    sheet = [dict(id=str(i), response={"answer": str(i)}, manual_verdict="pass",
+                  manual_reason="Matches guide") for i in range(5)]
+    rows = [dict(id=r["id"], result=r["response"], judge=dict(score=s, reason="checked"))
+            for r, s in zip(sheet, [0.7, 1, 1, 0.6, 0.2])]
+    assert "3/5. Revise" in compare(sheet, {"cases": rows})
+    sheet[0]["response"] = {}
+    with pytest.raises(ValueError):
+        compare(sheet, {"cases": rows})

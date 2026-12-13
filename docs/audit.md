@@ -7,7 +7,7 @@ Baseline 7b093be. The lab9-eval-gate tag is pending.
 
 [Workflow](../.github/workflows/ci.yml) · [runner](../evals/audit_gate.py) · [gate proof procedure](gate-proof.md).
 The ten-item gate requires seven passes. It checks the expected route, required sources,
-terms and applicable format before judging. CI evidence is pending. No blocked merge,
+terms and applicable format before judging. [Configured branch run](https://github.com/khuttso/Komble/actions/runs/49156556655/job/151225752891) scored **2/10**. Only the two refusals passed. Eight ModelError failures were recorded. The original logs did not distinguish the writer from the judge. The next run uses Liquid as writer and reports the failed stage. See gate proof for the eight FAIL lines. No blocked merge,
 green score or red FAIL transcript has been observed for this gate. HW2 runs are excluded.
 
 ## A2 · Check the checker
@@ -15,7 +15,7 @@ green score or red FAIL transcript has been observed for this gate. HW2 runs are
 [Five saved live responses](../evals/results/20261020T193257001485Z.json) were produced
 with dots-studio/dots-3-note-preview:free according to the [usage summary](../logs/budget-summary.json).
 The original checks were mechanical. No independent model judge was recorded.
-Use five answers from the new live artifact for the final comparison. Record manual reasons
+Open only score-first.json in the new artifact and choose five scored outputs for the final comparison. Record manual reasons
 before opening judge fields. Compare each score against 0.70. If agreement is three or lower,
 revise the [rubric](../evals/judge.py), repeat and retain both counts.
 
@@ -81,7 +81,7 @@ citation. A team exercise with five distinct attempts and recorded roles is stil
 
 ## B2 · Finding and regression
 
-[Before-fix test commit](https://github.com/khuttso/Komble/commit/5ba9c26) is local until pushed.
+[Before-fix test commit](https://github.com/khuttso/Komble/commit/5ba9c26) is on the pushed audit branch.
 Test project/tests/test_audit.py::test_empty_cited_answer_is_not_guidance failed with
 assert not True for “[1].” The [validator](../project/backend/app/grounding.py) now
 requires at least one letter after citation markers are removed.
@@ -91,7 +91,7 @@ requires at least one letter after citation markers are removed.
 +        return False
 ```
 
-The local suite passed 38 tests after the change. This check does not prove factual
+The local suite passed 39 tests after the change. This check does not prove factual
 support. Fix PR and passing remote run links are pending.
 
 ## B3 · Personal data and deletion
