@@ -56,7 +56,8 @@ def main():
                 if match:
                     row["failure"] += " upstream " + match.group(1)
                 elif "did not finish" in str(exc):
-                    row["failure"] += " incomplete output"
+                    reason = re.search(r"\((length|content_filter|tool_calls|other)\)", str(exc))
+                    row["failure"] += " incomplete output " + (reason.group(1) if reason else "unknown")
                 elif "zero-price" in str(exc):
                     row["failure"] += " model unavailable"
 

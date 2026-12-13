@@ -85,6 +85,7 @@ def test_liquid_guidance_uses_json_object_and_checks_output(monkeypatch):
         payload = json.loads(request.content)
         assert payload["response_format"] == {"type": "json_object"}
         assert "reasoning" not in payload
+        assert payload["max_tokens"] == 4096
         return httpx.Response(200, json={"choices": [{"finish_reason": "stop", "message": {"content": "{}"}}]})
     client = llm.ModelGateway(httpx.Client(transport=httpx.MockTransport(handler)), model=model)
     with pytest.raises(llm.ModelError):

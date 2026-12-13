@@ -10,6 +10,8 @@ The ten-item gate requires seven passes. It checks the expected route, required 
 terms and applicable format before judging. [Configured branch run](https://github.com/khuttso/Komble/actions/runs/49156556655/job/151225752891) scored **2/10**. Only the two refusals passed. Eight ModelError failures were recorded. The original logs did not distinguish the writer from the judge. The [Liquid run](https://github.com/khuttso/Komble/actions/runs/49160361651) also scored 2/10. All eight writer requests returned upstream HTTP 400. The rejected field is unknown. See gate proof for the eight FAIL lines. No blocked merge,
 green score or red FAIL transcript has been observed for this gate. HW2 runs are excluded.
 
+[JSON-object run](https://github.com/khuttso/Komble/actions/runs/49160610962) scored 4/10. Both refusals, privacy and star-format passed. The six other answers ended with incomplete output. The earlier HTTP 400 errors cleared. The next experiment raises only the Liquid guidance output cap from 1,000 to 4,096 tokens and records a sanitized finish reason. Truncation is a hypothesis, not yet confirmed.
+
 ## A2 · Check the checker
 
 [Five saved live responses](../evals/results/20261020T193257001485Z.json) were produced

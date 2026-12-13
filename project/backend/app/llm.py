@@ -105,7 +105,7 @@ class ModelGateway:
                     ],
                     "response_format": {"type": "json_object"} if simple_json else {"type": "json_schema", "json_schema": {
                         "name": schema.__name__, "strict": True, "schema": schema.model_json_schema()}},
-                    "max_tokens": 1000,
+                    "max_tokens": 4096 if simple_json else 1000,
                     **({"reasoning": {"enabled": False}} if not simple_json and "reasoning" in parameters else {}),
                     "stream": False,
                     "provider": {"allow_fallbacks": False, "require_parameters": True},
@@ -121,7 +121,7 @@ class ModelGateway:
             finish_reason = choice.get("finish_reason") if choice.get("finish_reason") in ("stop", "length", "content_filter", "tool_calls") else "other"
             if choice.get("finish_reason") != "stop":
                 reason = "truncated" if finish_reason == "length" else "invalid_output"
-                raise ModelError("The model did not finish a usable response. Your input is preserved; retry manually.", 502)
+                raise ModelError(f"The model did not finish a usable response ({finish_reason}). Your input is preserved; retry manually.", 502)
             result = schema.model_validate_json(choice["message"]["content"])
             outcome, reason = "success", "validated"
             return result

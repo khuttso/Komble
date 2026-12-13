@@ -39,3 +39,5 @@ into A2 and record the filename and both model IDs. At three or fewer agreements
 revise the rubric and record both runs.
 
 [Liquid writer run](https://github.com/khuttso/Komble/actions/runs/49160361651) scored 2/10. All eight generated-answer requests received upstream HTTP 400. Both refusals passed. This push run shows request failures, not a blocked PR. The next experiment uses JSON object mode without a reasoning override for Liquid guidance only. Local schema and citation checks still apply.
+
+[JSON-object run](https://github.com/khuttso/Komble/actions/runs/49160610962) scored 4/10. Both refusals, privacy and star-format passed. The six other answers ended with incomplete output. The earlier HTTP 400 errors cleared. The next experiment raises only the Liquid guidance output cap from 1,000 to 4,096 tokens and records a sanitized finish reason. Truncation is a hypothesis, not yet confirmed.
