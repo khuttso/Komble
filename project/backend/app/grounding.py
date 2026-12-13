@@ -31,6 +31,8 @@ class GroundedReply(BaseModel):
 
 def check_citations(reply: GroundedReply, count: int) -> bool:
     markers = [int(value) for value in re.findall(r"\[(\d+)\]", reply.answer)]
+    if not any(ch.isalpha() for ch in re.sub(r"\[\d+\]", "", reply.answer)):
+        return False
     if not reply.grounded or not markers or set(markers) != set(reply.citations):
         return False
     if any(marker < 1 or marker > count for marker in markers):

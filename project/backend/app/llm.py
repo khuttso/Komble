@@ -28,7 +28,8 @@ def embedding_engine():
 
 
 class ModelGateway:
-    def __init__(self, http=None):
+    def __init__(self, http=None, *, model=None):
+        self.model = model
         self.http = http or httpx.Client(timeout=20, follow_redirects=False)
         self.catalog = None
         self.catalog_time = 0.0
@@ -43,7 +44,7 @@ class ModelGateway:
             response.raise_for_status()
             self.catalog = response.json()["data"]
             self.catalog_time = time.monotonic()
-        configured = setting("OPENROUTER_VISION_MODEL" if image else "OPENROUTER_TEXT_MODEL")
+        configured = self.model or setting("OPENROUTER_VISION_MODEL" if image else "OPENROUTER_TEXT_MODEL")
         candidates = []
         for item in self.catalog:
             model_id = item.get("id", "")
