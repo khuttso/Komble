@@ -40,7 +40,7 @@ revise the rubric and record both runs.
 
 [Liquid writer run](https://github.com/khuttso/Komble/actions/runs/49160361651) scored 2/10. All eight generated-answer requests received upstream HTTP 400. Both refusals passed. This push run shows request failures, not a blocked PR. The next experiment uses JSON object mode without a reasoning override for Liquid guidance only. Local schema and citation checks still apply.
 
-[JSON-object run](https://github.com/khuttso/Komble/actions/runs/49160610962) scored 4/10. Both refusals, privacy and star-format passed. The six other answers ended with incomplete output. The earlier HTTP 400 errors cleared. The next experiment raises only the Liquid guidance output cap from 1,000 to 4,096 tokens and records a sanitized finish reason. Truncation is a hypothesis, not yet confirmed.
+[JSON-object run](https://github.com/khuttso/Komble/actions/runs/49160610962) scored 4/10. Both refusals, privacy and star-format passed. The six other answers ended with incomplete output. The earlier HTTP 400 errors cleared. The following run raised the Liquid guidance output cap from 1,000 to 4,096 tokens and recorded a sanitized finish reason.
 
 
 [Green branch run](https://github.com/khuttso/Komble/actions/runs/49160891919) at commit 341260d passed all CI steps, including the regression suite and live gate.
@@ -52,4 +52,6 @@ FAIL truthful-star answer ModelError HTTP 502 incomplete output length
 FAIL course-short answer ModelError HTTP 502 incomplete output length
 ```
 
-Two outputs reached the length limit. The privacy error has no verified cause. This push run establishes the passing score. A separate blocked red PR and the fix PR are still needed.
+Two outputs reached the length limit. The privacy error has no verified cause. This push run establishes the passing score. [PR #6](https://github.com/khuttso/Komble/pull/6) contains the validator fix and audit.
+
+[Run 21](https://github.com/khuttso/Komble/actions/runs/49161597021/job/151231545235) on 669e05b scored **3/10**. The provider rate-limited four answer requests and three judge requests (HTTP 429). These seven errors count against availability. They do not establish a decline in answer quality or prove that a required check blocked merging.
