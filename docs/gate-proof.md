@@ -11,7 +11,7 @@ the default threshold in grounding.answer from 0.55 to 1.01. This should force a
 answerable questions to refuse. Verify the actual FAIL lines and merge-block message, retain
 both run URLs and close the experiment without merging. A setup failure does not count.
 Record the passing product PR and its final score. Tag the verified main commit lab9-eval-gate
-after review. Neither remote run nor the tag has been verified yet.
+after review. The blocked red PR and tag remain unverified.
 
 ## Recorded baseline
 
@@ -41,3 +41,15 @@ revise the rubric and record both runs.
 [Liquid writer run](https://github.com/khuttso/Komble/actions/runs/49160361651) scored 2/10. All eight generated-answer requests received upstream HTTP 400. Both refusals passed. This push run shows request failures, not a blocked PR. The next experiment uses JSON object mode without a reasoning override for Liquid guidance only. Local schema and citation checks still apply.
 
 [JSON-object run](https://github.com/khuttso/Komble/actions/runs/49160610962) scored 4/10. Both refusals, privacy and star-format passed. The six other answers ended with incomplete output. The earlier HTTP 400 errors cleared. The next experiment raises only the Liquid guidance output cap from 1,000 to 4,096 tokens and records a sanitized finish reason. Truncation is a hypothesis, not yet confirmed.
+
+
+[Green branch run](https://github.com/khuttso/Komble/actions/runs/49160891919) at commit 341260d passed all CI steps, including the regression suite and live gate.
+
+```text
+7/10 passed | pass rate 0.70 | threshold 0.7
+FAIL privacy answer ModelError HTTP 502
+FAIL truthful-star answer ModelError HTTP 502 incomplete output length
+FAIL course-short answer ModelError HTTP 502 incomplete output length
+```
+
+Two outputs reached the length limit. The privacy error has no verified cause. This push run establishes the passing score. A separate blocked red PR and the fix PR are still needed.

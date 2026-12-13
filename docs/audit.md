@@ -7,17 +7,24 @@ Baseline 7b093be. The lab9-eval-gate tag is pending.
 
 [Workflow](../.github/workflows/ci.yml) · [runner](../evals/audit_gate.py) · [gate proof procedure](gate-proof.md).
 The ten-item gate requires seven passes. It checks the expected route, required sources,
-terms and applicable format before judging. [Configured branch run](https://github.com/khuttso/Komble/actions/runs/49156556655/job/151225752891) scored **2/10**. Only the two refusals passed. Eight ModelError failures were recorded. The original logs did not distinguish the writer from the judge. The [Liquid run](https://github.com/khuttso/Komble/actions/runs/49160361651) also scored 2/10. All eight writer requests returned upstream HTTP 400. The rejected field is unknown. See gate proof for the eight FAIL lines. No blocked merge,
-green score or red FAIL transcript has been observed for this gate. HW2 runs are excluded.
+terms and applicable format before judging. [Configured branch run](https://github.com/khuttso/Komble/actions/runs/49156556655/job/151225752891) scored **2/10**. Only the two refusals passed. Eight ModelError failures were recorded. The original logs did not distinguish the writer from the judge. The [Liquid run](https://github.com/khuttso/Komble/actions/runs/49160361651) also scored 2/10. All eight writer requests returned upstream HTTP 400. The rejected field is unknown. See gate proof for the eight FAIL lines. No blocked red PR has been verified. HW2 runs are excluded.
 
 [JSON-object run](https://github.com/khuttso/Komble/actions/runs/49160610962) scored 4/10. Both refusals, privacy and star-format passed. The six other answers ended with incomplete output. The earlier HTTP 400 errors cleared. The next experiment raises only the Liquid guidance output cap from 1,000 to 4,096 tokens and records a sanitized finish reason. Truncation is a hypothesis, not yet confirmed.
 
+[Green branch run](https://github.com/khuttso/Komble/actions/runs/49160891919) at commit 341260d passed all CI steps, including the regression suite and live gate.
+
+```text
+7/10 passed | pass rate 0.70 | threshold 0.7
+FAIL privacy answer ModelError HTTP 502
+FAIL truthful-star answer ModelError HTTP 502 incomplete output length
+FAIL course-short answer ModelError HTTP 502 incomplete output length
+```
+
+Two outputs reached the length limit. The privacy error has no verified cause. This push run establishes the passing score. A separate blocked red PR and the fix PR are still needed.
+
 ## A2 · Check the checker
 
-[Five saved live responses](../evals/results/20261020T193257001485Z.json) were produced
-with dots-studio/dots-3-note-preview:free according to the [usage summary](../logs/budget-summary.json).
-The original checks were mechanical. No independent model judge was recorded.
-Open only score-first.json in the new artifact and choose five scored outputs for the final comparison. Record manual reasons
+Use the synthetic-audit-results artifact from run 49160891919. Writer liquid/lfm-3-1.7b:free, configured judge nvidia/nemotron-3.5-super-vl:free. Open only score-first.json in the new artifact and choose five scored outputs for the final comparison. Record manual reasons
 before opening judge fields. Compare each score against 0.70. If agreement is three or lower,
 revise the [rubric](../evals/judge.py), repeat and retain both counts.
 
@@ -93,8 +100,8 @@ requires at least one letter after citation markers are removed.
 +        return False
 ```
 
-The local suite passed 39 tests after the change. This check does not prove factual
-support. Fix PR and passing remote run links are pending.
+The local suite passed 40 tests after the change. This check does not prove factual
+support. The green branch run in A1 passed the regression suite. The fix PR remains pending.
 
 ## B3 · Personal data and deletion
 
