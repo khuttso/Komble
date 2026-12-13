@@ -24,6 +24,8 @@ Two outputs reached the length limit. The privacy error has no verified cause. T
 
 [Run 21](https://github.com/khuttso/Komble/actions/runs/49161597021/job/151231545235) on 669e05b scored **3/10**. The provider rate-limited four answer requests and three judge requests (HTTP 429). These seven errors count against availability. They do not establish a decline in answer quality or prove that a required check blocked merging.
 
+[Run 23](https://github.com/khuttso/Komble/actions/runs/49161948462/job/151233985431) on commit 6098095 scored **0/10**. The [initial attempt](https://github.com/khuttso/Komble/actions/runs/49161948462/job/151232667078) and [first retry](https://github.com/khuttso/Komble/actions/runs/49161948462/job/151233037888) had the same outcome. Eight writer calls and two judge calls received HTTP 429 on each attempt. The gate counted all ten cases as failures. No judge scores were available for this run, so A2 uses the earlier successful run. The threshold remains seven out of ten.
+
 ## A2 · Check the checker
 
 The first five answers from [run 49160891919](https://github.com/khuttso/Komble/actions/runs/49160891919) were reviewed against their cited excerpts. The writer was Liquid LFM and the judge was NVIDIA Nemotron. The pass threshold was 0.70. This AI-assisted comparison is provisional. Human scoring is outstanding.
