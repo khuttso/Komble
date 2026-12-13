@@ -66,3 +66,9 @@ risks/owners/dates, evaluation, measured budget and team/decisions. Proposed dat
 and human-review work are not claimed as completed. The contract was only renamed
 to the required uppercase path; no signature was changed. Teammate review,
 remote CI, merge, milestone tags and submission form remain human workflow.
+
+## 13 December 2026 · Audit
+
+Codex expanded the set, built the live gate, tested citation-only output, fixed validation and drafted the audit. Human scoring, live evaluation, team safety session and remote merge evidence remain outstanding.
+
+14 December 2026. Codex recorded the 2/10 branch run, added stage and HTTP diagnostics, separated blind review inputs and selected another catalogued free writer. Judge threshold unchanged.

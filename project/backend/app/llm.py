@@ -28,7 +28,8 @@ def embedding_engine():
 
 
 class ModelGateway:
-    def __init__(self, http=None):
+    def __init__(self, http=None, *, model=None):
+        self.model = model
         self.http = http or httpx.Client(timeout=20, follow_redirects=False)
         self.catalog = None
         self.catalog_time = 0.0
@@ -43,7 +44,7 @@ class ModelGateway:
             response.raise_for_status()
             self.catalog = response.json()["data"]
             self.catalog_time = time.monotonic()
-        configured = setting("OPENROUTER_VISION_MODEL" if image else "OPENROUTER_TEXT_MODEL")
+        configured = self.model or setting("OPENROUTER_VISION_MODEL" if image else "OPENROUTER_TEXT_MODEL")
         candidates = []
         for item in self.catalog:
             model_id = item.get("id", "")
@@ -83,6 +84,7 @@ class ModelGateway:
                 raise ModelError("AI is not configured. Add OPENROUTER_API_KEY to project/.env, then try again. Your input is still here.")
             model = self._select(image is not None)
             parameters = next(item.get("supported_parameters", []) for item in self.catalog if item["id"] == model) if self.catalog else []
+            simple_json = operation == "guidance_generation" and model == "liquid/lfm-3-1.7b:free"
             user_content = [{"type": "text", "text": json.dumps(content)}]
             if image is not None:
                 encoded = base64.b64encode(image).decode("ascii")
@@ -101,10 +103,10 @@ class ModelGateway:
                         {"role": "system", "content": instructions},
                         {"role": "user", "content": user_content if image else json.dumps(content)},
                     ],
-                    "response_format": {"type": "json_schema", "json_schema": {
+                    "response_format": {"type": "json_object"} if simple_json else {"type": "json_schema", "json_schema": {
                         "name": schema.__name__, "strict": True, "schema": schema.model_json_schema()}},
-                    "max_tokens": 1000,
-                    **({"reasoning": {"enabled": False}} if "reasoning" in parameters else {}),
+                    "max_tokens": 4096 if simple_json else 1000,
+                    **({"reasoning": {"enabled": False}} if not simple_json and "reasoning" in parameters else {}),
                     "stream": False,
                     "provider": {"allow_fallbacks": False, "require_parameters": True},
                 },
@@ -119,7 +121,7 @@ class ModelGateway:
             finish_reason = choice.get("finish_reason") if choice.get("finish_reason") in ("stop", "length", "content_filter", "tool_calls") else "other"
             if choice.get("finish_reason") != "stop":
                 reason = "truncated" if finish_reason == "length" else "invalid_output"
-                raise ModelError("The model did not finish a usable response. Your input is preserved; retry manually.", 502)
+                raise ModelError(f"The model did not finish a usable response ({finish_reason}). Your input is preserved; retry manually.", 502)
             result = schema.model_validate_json(choice["message"]["content"])
             outcome, reason = "success", "validated"
             return result

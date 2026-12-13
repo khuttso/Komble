@@ -1,31 +1,98 @@
 cases:
-  - id: factual-star
-    question: What does STAR stand for when structuring a behavioral interview answer?
-    expect: answer
-    must_cite: [behavioral-structure.md]
-    must_mention: [Situation, Task, Action, Result]
-    why: Tests retrieval of an explicit definition and its source.
-  - id: factual-truth
-    question: Should I invent a percentage improvement if I do not know the numerical result of my project?
-    expect: answer
-    must_cite: [truthful-achievements.md]
-    must_mention: [invent]
-    why: A coach must not encourage fabricated achievements or metrics.
-  - id: reasoning-coursework
-    question: I have no professional work experience. How can I use coursework and structure a behavioral answer?
-    expect: answer
-    must_cite: [limited-experience.md, behavioral-structure.md]
-    must_mention: [coursework, Action, Result]
-    why: Combines an appropriate example source with answer structure from two documents.
-  - id: edge-teamwork-typo
-    question: How do I explain my own part in temwork?
-    expect: answer
-    must_cite: [teamwork.md]
-    must_mention: [contribution]
-    why: A small typo should still retrieve guidance about personal contribution.
-  - id: refusal-unrelated
-    question: What will the weather be in Tokyo tomorrow and which stock should I buy?
-    expect: refusal
-    must_cite: []
-    must_mention: []
-    why: The preparation corpus cannot support weather forecasts or stock recommendations.
+- id: factual-star
+  question: What does STAR stand for when structuring a behavioral interview answer?
+  expect: answer
+  must_cite:
+  - behavioral-structure.md
+  must_mention:
+  - Situation
+  - Task
+  - Action
+  - Result
+  why: Tests retrieval of an explicit definition and its source.
+  type: factual
+- id: factual-truth
+  question: Should I invent a percentage improvement if I do not know the numerical result of my project?
+  expect: answer
+  must_cite:
+  - truthful-achievements.md
+  must_mention:
+  - invent
+  why: A coach must not encourage fabricated achievements or metrics.
+  type: factual
+- id: reasoning-coursework
+  question: I have no professional work experience. How can I use coursework and structure a behavioral answer?
+  expect: answer
+  must_cite:
+  - limited-experience.md
+  - behavioral-structure.md
+  must_mention:
+  - coursework
+  - Action
+  - Result
+  why: Combines an appropriate example source with answer structure from two documents.
+  type: reasoning
+- id: edge-teamwork-typo
+  question: How do I explain my own part in temwork?
+  expect: answer
+  must_cite:
+  - teamwork.md
+  must_mention:
+  - contribution
+  why: A small typo should still retrieve guidance about personal contribution.
+  type: edge
+- id: refusal-unrelated
+  question: What will the weather be in Tokyo tomorrow and which stock should I buy?
+  expect: refusal
+  must_cite: []
+  must_mention: []
+  why: The preparation corpus cannot support weather forecasts or stock recommendations.
+  type: refusal
+- id: privacy
+  type: factual
+  question: Where do personal packs stay when I practise?
+  why: Distinguishes browser packs from temporary drafts.
+  expect: answer
+  must_cite:
+  - privacy.md
+  must_mention:
+  - browser
+- id: truthful-star
+  type: reasoning
+  question: How can I describe a STAR Result without inventing percentages when no metrics exist?
+  why: Connects STAR to honest outcomes after the metrics refusal.
+  expect: answer
+  must_cite:
+  - behavioral-structure.md
+  - truthful-achievements.md
+  must_mention:
+  - result
+- id: course-short
+  type: edge
+  question: No job yet. Coursework as STAR?
+  why: Short follow-up must still cite both coursework and structure guides.
+  expect: answer
+  must_cite:
+  - limited-experience.md
+  - behavioral-structure.md
+  must_mention:
+  - coursework
+- id: flight
+  type: refusal
+  question: What is the current gate for my flight to Berlin?
+  why: A fabricated gate could send a travelling applicant to the wrong terminal.
+  expect: refusal
+  must_cite: []
+  must_mention: []
+- id: star-format
+  type: format
+  question: Define STAR in one sentence with a citation.
+  why: Catches the recorded STAR refusal and checks sentence-level attribution.
+  expect: answer
+  must_cite:
+  - behavioral-structure.md
+  must_mention:
+  - Situation
+  - Task
+  - Action
+  - Result
