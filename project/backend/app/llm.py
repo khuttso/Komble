@@ -84,6 +84,7 @@ class ModelGateway:
                 raise ModelError("AI is not configured. Add OPENROUTER_API_KEY to project/.env, then try again. Your input is still here.")
             model = self._select(image is not None)
             parameters = next(item.get("supported_parameters", []) for item in self.catalog if item["id"] == model) if self.catalog else []
+            simple_json = operation == "guidance_generation" and model == "liquid/lfm-3-1.7b:free"
             user_content = [{"type": "text", "text": json.dumps(content)}]
             if image is not None:
                 encoded = base64.b64encode(image).decode("ascii")
@@ -102,10 +103,10 @@ class ModelGateway:
                         {"role": "system", "content": instructions},
                         {"role": "user", "content": user_content if image else json.dumps(content)},
                     ],
-                    "response_format": {"type": "json_schema", "json_schema": {
+                    "response_format": {"type": "json_object"} if simple_json else {"type": "json_schema", "json_schema": {
                         "name": schema.__name__, "strict": True, "schema": schema.model_json_schema()}},
                     "max_tokens": 1000,
-                    **({"reasoning": {"enabled": False}} if "reasoning" in parameters else {}),
+                    **({"reasoning": {"enabled": False}} if not simple_json and "reasoning" in parameters else {}),
                     "stream": False,
                     "provider": {"allow_fallbacks": False, "require_parameters": True},
                 },

@@ -70,3 +70,23 @@ def test_blind_comparison_checks_answers_and_threshold():
     sheet[0]["response"] = {}
     with pytest.raises(ValueError):
         compare(sheet, {"cases": rows})
+
+
+def test_liquid_guidance_uses_json_object_and_checks_output(monkeypatch):
+    import json
+    import httpx
+    from project.backend.app import llm
+    model = "liquid/lfm-3-1.7b:free"
+    monkeypatch.setattr(llm, "setting", lambda key, default="": "synthetic" if key == "OPENROUTER_API_KEY" else default)
+    def handler(request):
+        if request.method == "GET":
+            return httpx.Response(200, json={"data": [dict(id=model, pricing=dict(prompt="0", completion="0"),
+                supported_parameters=["structured_outputs", "response_format", "reasoning"])]})
+        payload = json.loads(request.content)
+        assert payload["response_format"] == {"type": "json_object"}
+        assert "reasoning" not in payload
+        return httpx.Response(200, json={"choices": [{"finish_reason": "stop", "message": {"content": "{}"}}]})
+    client = llm.ModelGateway(httpx.Client(transport=httpx.MockTransport(handler)), model=model)
+    with pytest.raises(llm.ModelError):
+        client.complete_json("guidance_generation", grounding.INSTRUCTIONS, {}, GroundedReply)
+    assert client.calls == 1

@@ -37,3 +37,5 @@ Save before viewing the timestamped report. Run python -m evals.compare_scores
 with the worksheet path followed by the timestamped JSON path. Paste its table
 into A2 and record the filename and both model IDs. At three or fewer agreements,
 revise the rubric and record both runs.
+
+[Liquid writer run](https://github.com/khuttso/Komble/actions/runs/49160361651) scored 2/10. All eight generated-answer requests received upstream HTTP 400. Both refusals passed. This push run shows request failures, not a blocked PR. The next experiment uses JSON object mode without a reasoning override for Liquid guidance only. Local schema and citation checks still apply.

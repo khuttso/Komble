@@ -7,7 +7,7 @@ Baseline 7b093be. The lab9-eval-gate tag is pending.
 
 [Workflow](../.github/workflows/ci.yml) · [runner](../evals/audit_gate.py) · [gate proof procedure](gate-proof.md).
 The ten-item gate requires seven passes. It checks the expected route, required sources,
-terms and applicable format before judging. [Configured branch run](https://github.com/khuttso/Komble/actions/runs/49156556655/job/151225752891) scored **2/10**. Only the two refusals passed. Eight ModelError failures were recorded. The original logs did not distinguish the writer from the judge. The next run uses Liquid as writer and reports the failed stage. See gate proof for the eight FAIL lines. No blocked merge,
+terms and applicable format before judging. [Configured branch run](https://github.com/khuttso/Komble/actions/runs/49156556655/job/151225752891) scored **2/10**. Only the two refusals passed. Eight ModelError failures were recorded. The original logs did not distinguish the writer from the judge. The [Liquid run](https://github.com/khuttso/Komble/actions/runs/49160361651) also scored 2/10. All eight writer requests returned upstream HTTP 400. The rejected field is unknown. See gate proof for the eight FAIL lines. No blocked merge,
 green score or red FAIL transcript has been observed for this gate. HW2 runs are excluded.
 
 ## A2 · Check the checker
